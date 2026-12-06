@@ -15,9 +15,9 @@ related_snippet: layout
 
 ## Introduction
 
-Most Flutter developers build for phones first — and only think about tablets and desktops when they have to.
+If a layout looks right on your phone but breaks in a tablet window, fixed screen dimensions are usually the first thing to remove. Use the space offered by the parent with LayoutBuilder, then switch layout structure at a few deliberate breakpoints.
 
-But Flutter is uniquely positioned to target all screen sizes from a single codebase. Achieving this isn't about special packages or complex frameworks. It's about a disciplined approach to how you measure space and make layout decisions.
+This guide walks through responsive constraints, grids, typography, safe areas, and navigation using Flutter's built-in widgets. **Quick rule:** adapt to available width rather than assuming a particular device model.
 
 ---
 

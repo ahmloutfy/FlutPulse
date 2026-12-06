@@ -14,9 +14,9 @@ tags: [cli, tooling, workflow]
 
 ## Introduction
 
-The Flutter CLI is the engine behind everything you do in Flutter development. Most developers know `flutter run`, `flutter build`, and `flutter pub get`. But the CLI goes much deeper than that.
+If <code>flutter run</code> keeps asking which device to use, or you only discover lint errors after opening the app, a couple of CLI commands can remove those delays. Start with <code>flutter devices</code> and <code>flutter analyze</code>; the examples below cover device selection, reloads, profiling, builds, and tests.
 
-Knowing these tricks doesn't just save seconds — it removes friction from your daily workflow and gives you finer control over how your app behaves during development.
+**Quick reference:** use <code>-d</code> to target a device, <code>--profile</code> to inspect performance, <code>flutter analyze</code> to catch static issues, and <code>dart format .</code> to format the project.
 
 ---
 

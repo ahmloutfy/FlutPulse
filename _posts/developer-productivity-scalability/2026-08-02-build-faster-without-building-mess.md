@@ -14,13 +14,11 @@ tags: [productivity, reusability]
 
 ## Introduction
 
-Every Flutter developer wants to ship apps faster.
+Copying a screen can save an hour today and cost much more when a bug needs the same fix in several apps. Reuse pays off when the shared code has a clear owner and stays easy to update.
 
-The easiest solution is often copying code from previous projects. It works... until the copied code starts evolving differently in every application.
+This guide shows how to choose what to reuse, from UI components to project setup, and where a template is more useful than another round of copy-paste.
 
-Real productivity doesn't come from copying projects.
-
-It comes from building reusable systems.
+**Quick take:** extract stable pieces you use repeatedly; keep product-specific behavior in the feature; update shared code from one place.
 
 ---
 

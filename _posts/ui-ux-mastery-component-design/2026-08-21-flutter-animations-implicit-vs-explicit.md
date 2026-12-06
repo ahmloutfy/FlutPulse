@@ -14,11 +14,9 @@ tags: [animations, widgets, design]
 
 ## Introduction
 
-Animation is one of Flutter's most expressive capabilities. Done well, it communicates state changes, guides attention, and gives apps a polished, premium feel.
+For a widget that should smoothly change size or color when its value changes, start with an implicit animation such as AnimatedContainer. Use an explicit AnimationController when you need to repeat, sequence, reverse, or synchronize motion.
 
-But Flutter's animation system has two distinct modes, and choosing the wrong one for the wrong situation leads to code that's either too simple for the task or unnecessarily complex.
-
-Understanding the difference between **implicit** and **explicit** animations is a foundational skill for any Flutter developer.
+That is the practical difference between Flutter's two animation styles. The examples below show the simplest choice for each case and where TweenAnimationBuilder fits.
 
 ---
 

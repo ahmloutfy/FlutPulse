@@ -12,9 +12,9 @@ tags: [flutter, google-maps, location, flutfest]
 <h1>{{ page.title }}</h1>
 <p class="article-date">Published on: {{ page.date | date: "%B %d, %Y" }}</p>
 
-Adding Google Maps to your Flutter app isn't just about visuals — it's about making event data meaningful. In this article, we walk step by step through integrating a simple map widget, placing markers, and keeping performance clean for small projects like **FlutFest**.
+To put event locations on a Flutter map, add <code>google_maps_flutter</code>, configure a platform API key, then build markers from your event coordinates. This guide covers that smallest useful version and a few ways to keep marker updates inexpensive.
 
-💡 Even modest apps can benefit from location awareness. Start small, keep it clear, and let your events come to life.
+**You will build:** a map centered on a starting location, markers generated from event data, and a tap path back to the event details. The first widget example is below; platform key setup comes first because the map needs it to load.
 
 ---
 
