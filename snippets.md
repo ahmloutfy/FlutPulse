@@ -83,6 +83,34 @@ LayoutBuilder(
   },
 )
 ```
+
+<hr class="snippet-divider">
+
+<h3>Keep a floating button above the keyboard</h3>
+
+<p>Use a <code>Stack</code> to anchor a primary action while the page content scrolls.</p>
+
+```dart
+Scaffold(
+  body: Stack(
+    children: [
+      ListView(
+        padding: const EdgeInsets.all(16),
+        children: formFields,
+      ),
+      Positioned(
+        right: 16,
+        bottom: 16,
+        child: FloatingActionButton.extended(
+          onPressed: saveChanges,
+          icon: const Icon(Icons.save),
+          label: const Text('Save'),
+        ),
+      ),
+    ],
+  ),
+)
+```
 <p class="snippet-related-article"><a href="{{ '/articles/building-responsive-layouts-flutter.html' | relative_url }}">Read the guide: Building Responsive Layouts That Actually Work on All Screen Sizes</a></p>
 </section>
 
@@ -135,6 +163,29 @@ StreamBuilder<List<Message>>(
           .toList(),
     );
   },
+)
+```
+
+<hr class="snippet-divider">
+
+<h3>Refresh data when the user pulls down</h3>
+
+<p>Wrap a scrollable result in <code>RefreshIndicator</code> to reload it on demand.</p>
+
+```dart
+RefreshIndicator(
+  onRefresh: () async {
+    setState(() {
+      messagesFuture = fetchMessages();
+    });
+    await messagesFuture;
+  },
+  child: ListView.builder(
+    physics: const AlwaysScrollableScrollPhysics(),
+    itemCount: messages.length,
+    itemBuilder: (context, index) =>
+        ListTile(title: Text(messages[index].text)),
+  ),
 )
 ```
 <p class="snippet-related-article"><a href="{{ '/articles/debounce-flutter-search.html' | relative_url }}">Read the guide: Build a Flutter Search Box That Stays Responsive</a></p>
@@ -191,6 +242,30 @@ DropdownButtonFormField<String>(
   },
 )
 ```
+
+<hr class="snippet-divider">
+
+<h3>Save only when the form is valid</h3>
+
+<p>Show a progress state during submission and prevent duplicate saves.</p>
+
+```dart
+if (formKey.currentState!.validate() && !isSaving) {
+  setState(() => isSaving = true);
+  try {
+    await saveProfile();
+  } finally {
+    if (mounted) setState(() => isSaving = false);
+  }
+}
+
+FilledButton(
+  onPressed: isSaving ? null : submitForm,
+  child: isSaving
+      ? const CircularProgressIndicator()
+      : const Text('Save profile'),
+)
+```
 <p class="snippet-related-article"><a href="{{ '/articles/helpful-flutter-form-validation.html' | relative_url }}">Read the guide: Flutter Form Validation That Feels Helpful, Not Hostile</a></p>
 </section>
 <section id="panel-ai" class="snippet-panel" role="tabpanel" aria-labelledby="tab-ai" tabindex="0" markdown="1">
@@ -238,6 +313,23 @@ Future<T> retryAiRequest<T>(Future<T> Function() request) async {
       );
     }
   }
+}
+```
+
+<hr class="snippet-divider">
+
+<h3 data-snippet-filter="chat">Cancel an AI request that takes too long</h3>
+<p data-snippet-filter="chat">Set a timeout so the interface can recover from a stalled generation request.</p>
+
+```dart
+try {
+  final response = await GeminiService.instance
+      .generateContent(prompt)
+      .timeout(const Duration(seconds: 30));
+
+  showAnswer(response.text ?? 'No response received');
+} on TimeoutException {
+  showError('The request took too long. Please try again.');
 }
 ```
 <p class="snippet-related-article"><a href="{{ '/articles/build-ai-chat-ui-flutter.html' | relative_url }}">Read the guide: Build an AI Chat Interface in Flutter Without Overengineering</a> · <a href="{{ '/articles/validate-ai-output-flutter.html' | relative_url }}">Validate AI output in Flutter</a></p>
