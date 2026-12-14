@@ -1253,12 +1253,25 @@
 
     if (isLocalHost) return;
 
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('fp_internal') === '1') {
+      document.cookie = 'fp_internal_visitor=true; max-age=31536000; path=/; SameSite=Lax';
+    }
+
+    const isInternal = document.cookie
+      .split(';')
+      .some(cookie => cookie.trim() === 'fp_internal_visitor=true');
+    const gaConfig = {
+      page_location: window.location.href
+    };
+    if (isInternal) {
+      gaConfig.traffic_type = 'internal';
+    }
+
     window.dataLayer = window.dataLayer || [];
     window.gtag = function() { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
-    window.gtag('config', 'G-9Z6X50N6PL', {
-      page_location: window.location.href
-    });
+    window.gtag('config', 'G-9Z6X50N6PL', gaConfig);
 
     const gtagScript = document.createElement('script');
     gtagScript.async = true;
