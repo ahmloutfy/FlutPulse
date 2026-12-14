@@ -8,7 +8,12 @@ title: Home
   <div class="hero-text">
     <h1>Solve. Learn. <span>Build.</span></h1>
     <p>Build better Flutter apps with practical engineering and thoughtful AI.</p>
+    {% assign featured_post = site.posts | where: "title", "Add Pagination to Flutter Without Duplicate or Missing Items" | first %}
+    {% if featured_post %}
+    <a href="{{ featured_post.url | relative_url }}" class="btn btn-primary" data-track-cta="read_featured_article" data-track-location="home_hero">Read the Pagination Guide</a>
+    {% else %}
     <a href="{{ '/#latest-articles' | relative_url }}" class="btn btn-primary" data-track-cta="browse_articles" data-track-location="home_hero">Browse Articles</a>
+    {% endif %}
     <a href="{{ '/#categories-overview' | relative_url }}" class="btn btn-secondary" data-track-cta="explore_categories" data-track-location="home_hero">Explore Categories</a>
   </div>
 
@@ -47,7 +52,26 @@ title: Home
 
 <div id="latest-articles" class="container" style="text-align: center;">
   <h2>Latest Articles</h2>
-  {% assign featured_post = site.posts | first %}
+  {% assign latest_featured_post = site.posts | first %}
+  {% if latest_featured_post %}
+  <article class="featured-article">
+    {% if latest_featured_post.image %}
+    <a class="featured-article-image" href="{{ latest_featured_post.url | relative_url }}" aria-label="Read: {{ latest_featured_post.title | escape }}">
+      <img src="{{ latest_featured_post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+    </a>
+    {% endif %}
+    <div class="featured-article-content">
+      <p class="featured-article-eyebrow">Latest article</p>
+      <p class="featured-article-meta">{{ latest_featured_post.date | date: "%B %d, %Y" }}</p>
+      <h3><a href="{{ latest_featured_post.url | relative_url }}">{{ latest_featured_post.title }}</a></h3>
+      <p class="featured-article-excerpt">{{ latest_featured_post.excerpt | strip_html | strip_newlines | truncate: 220 }}</p>
+      <a href="{{ latest_featured_post.url | relative_url }}" class="btn btn-primary" data-track-cta="read_article" data-track-location="home_featured_article">Read the Latest Article</a>
+    </div>
+  </article>
+  {% endif %}
+
+  <h2>Featured Article</h2>
+  {% assign featured_post = site.posts | where: "title", "Add Pagination to Flutter Without Duplicate or Missing Items" | first %}
   {% if featured_post %}
   <article class="featured-article">
     {% if featured_post.image %}
@@ -65,7 +89,7 @@ title: Home
   </article>
   {% endif %}
 
-  {% assign latest_posts = site.posts | shift | slice: 0, 5 %}
+  {% assign latest_posts = site.posts | slice: 1, 5 %}
   {% if latest_posts.size > 0 %}
   <h3 class="latest-articles-subheading">More practical Flutter guides</h3>
   <div class="grid">
