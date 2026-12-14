@@ -1245,16 +1245,26 @@
     @media (max-width: 480px) { .article-engagement { padding: 18px; } .article-engagement-actions button { flex: 1 1 135px; } }
   </style>
 
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-9Z6X50N6PL"></script>
+  <!-- Google tag (gtag.js); disabled on local development hosts. -->
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  (function() {
+    const hostname = window.location.hostname;
+    const isLocalHost = hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '::1';
 
-  gtag('config', 'G-9Z6X50N6PL', {
-    page_location: {{ page.url | absolute_url | jsonify }}
-  });
+    if (isLocalHost) return;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', 'G-9Z6X50N6PL', {
+      page_location: window.location.href
+    });
+
+    const gtagScript = document.createElement('script');
+    gtagScript.async = true;
+    gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-9Z6X50N6PL';
+    document.head.appendChild(gtagScript);
+  })();
 </script>
 
 <script type="application/ld+json">
