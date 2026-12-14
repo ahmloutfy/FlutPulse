@@ -11,6 +11,7 @@ title: Home
     <a href="{{ '/#latest-articles' | relative_url }}" class="btn btn-primary" data-track-cta="browse_articles" data-track-location="home_hero">Browse Articles</a>
     <a href="{{ '/#categories-overview' | relative_url }}" class="btn btn-secondary" data-track-cta="explore_categories" data-track-location="home_hero">Explore Categories</a>
   </div>
+
   <div class="hero-logo">
     <img src="{{ '/flutpulse_logo.png' | relative_url }}" alt="FlutPulse" loading="eager" decoding="async">
   </div>
